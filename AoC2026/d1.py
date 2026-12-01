@@ -1,33 +1,8 @@
+from collections import Counter
 from aoc import *
-
-
-def p1():
-    acc = 0
-    data = parse_lines()
-    # data = parse_lines(func=get_ints)
-    # data = parse_double_break()
-    # grid, inverse, unique = parse_grid(ignore=None)
-
-    return
-
-
-def p2():
-    acc = 0
-    data = parse_lines()
-
-    return
-
-
-def p3():
-    acc = 0
-    data = parse_lines()
-
-    return
-
 
 if __name__ == '__main__':
     setday(1)
 
-    print('part1:', p1())
-    print('part2:', p2())
-    print('part3:', p3())
+    print('part1:', math.prod(x[0] for x in Counter(parse_lines(func=int)).most_common(3)))
+    print('part2:', math.prod(x[0] for x in Counter(parse_lines(func=int)).most_common()[:-4:-1]))

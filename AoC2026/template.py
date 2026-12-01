@@ -22,18 +22,8 @@ def p2():
     return
 
 
-def p3():
-    acc = 0
-    data = parse_lines()
-
-
-
-    return
-
-
 if __name__ == '__main__':
     setday()
 
     print('part1:', p1())
     print('part2:', p2())
-    print('part3:', p3())
