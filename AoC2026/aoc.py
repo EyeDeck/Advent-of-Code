@@ -99,7 +99,7 @@ def parse_grid(file_handle=None, ignore=None):
     if file_handle is None:
         file_handle = open_default()
 
-    return parse_grid_raw(file_handle, ignore)
+    return parse_grid_raw(parse_lines(file_handle), ignore)
 
 
 def parse_grid_raw(data, ignore=None):
