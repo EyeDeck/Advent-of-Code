@@ -42,6 +42,30 @@ def z3_this_nonsense(tgt):
 
     model = solver.model()
     solution = [model[i].as_fraction() for i in points[tgt]]
+
+    if verbose:
+        from PIL import Image
+
+        compression = (50,50)
+
+        point_set = set()
+        for point in points.values():
+            point_set.add(tuple(math.floor(model[i].as_fraction()) for i in point))
+
+        min_bounds = (min(point_set)[0]+1, min(point_set, key=lambda x:x[1])[1]+1)
+        offset = vmul((-1,-1), min_bounds)
+        point_set = {vidiv(vadd(p, offset), compression) for p in point_set}
+        max_bounds = (max(point_set)[0]+1, max(point_set, key=lambda x:x[1])[1]+1)
+
+        canvas = Image.new('RGB', max_bounds, color='black')
+        for point in point_set:
+            canvas.putpixel(point, (255, 255, 255))
+
+        tgt_coord = vidiv(vadd((model[i].as_long() for i in points[tgt]), offset), compression)
+        canvas.putpixel(tgt_coord, (255, 0, 0))
+
+        canvas.save(f'd7-{tgt}.png')
+
     return ','.join(str(i) for i in solution)
 
 
