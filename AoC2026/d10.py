@@ -56,11 +56,29 @@ def p2():
         return neighbors
 
     def heuristic(robots, tgts):
-        return max(vdistm(a, b) for a, b in zip(robots, tgts))
+        return max(bfs_m(a, b) for a, b in zip(robots, tgts))
 
     maze_totals = []
     for maze in mazes:
         grid, inverse, unique = maze
+
+        single_neighbors = {}
+        for pos, tile in grid.items():
+            if tile == '#':
+                continue
+            pos_neighbors = []
+            for d in DIRS:
+                neighbor = vadd(pos, d)
+                if neighbor in grid and grid[neighbor] != '#':
+                    pos_neighbors.append(neighbor)
+            single_neighbors[pos] = pos_neighbors
+
+        @memo
+        def bfs_m(src, tgt):
+            if src == tgt:
+                return 0
+            else:
+                return len(bfs(src, tgt, single_neighbors))
 
         robots = tuple(inverse['@'])
         for pos in robots:
